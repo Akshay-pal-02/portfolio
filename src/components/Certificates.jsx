@@ -3,6 +3,11 @@ import { useInView } from '../hooks/useInView';
 import { HiOutlineBadgeCheck } from 'react-icons/hi';
 import { FiGrid, FiBarChart2, FiDatabase, FiFilter } from 'react-icons/fi';
 
+import cert1 from '../assets/Certificate_SC-099823D135.png';
+import cert2 from '../assets/Certificate_SC-6BE324A624.png';
+import cert3 from '../assets/Certificate_SC-A127EE9715.png';
+import cert4 from '../assets/Certificate_SC-E25E67D3E9.png';
+
 const certificates = [
   {
     name: 'Excel Mastery',
@@ -10,13 +15,15 @@ const certificates = [
     icon: <FiGrid size={36} />,
     color: 'text-green-500',
     bg: 'from-green-500/15 to-emerald-500/5',
+    image: cert1,
   },
   {
-    name: 'Power Query Mastery',
+    name: 'Excel Marathon',
     issuer: 'Professional Certification',
     icon: <FiFilter size={36} />,
     color: 'text-orange-500',
     bg: 'from-orange-500/15 to-red-500/5',
+    image: cert2,
   },
   {
     name: 'Power BI Mastery',
@@ -24,13 +31,15 @@ const certificates = [
     icon: <FiBarChart2 size={36} />,
     color: 'text-yellow-500',
     bg: 'from-yellow-500/15 to-amber-500/5',
+    image: cert3,
   },
   {
-    name: 'SQL Mastery',
+    name: 'Power BI Marathon',
     issuer: 'Professional Certification',
     icon: <FiDatabase size={36} />,
     color: 'text-blue-500',
     bg: 'from-blue-500/15 to-cyan-500/5',
+    image: cert4,
   },
 ];
 
@@ -63,7 +72,7 @@ export default function Certificates() {
           {certificates.map((c, i) => (
             <div
               key={c.name}
-              className={`reveal ${inView ? 'visible' : ''} group relative p-8 rounded-2xl text-center hover-lift cursor-default overflow-hidden ${
+              className={`reveal ${inView ? 'visible' : ''} group relative p-6 sm:p-8 rounded-2xl text-center hover-lift cursor-default overflow-hidden flex flex-col items-center ${
                 dark ? 'glass border-navy-700/40' : 'glass-light'
               }`}
               style={{ transitionDelay: `${i * 0.12}s` }}
@@ -73,14 +82,24 @@ export default function Certificates() {
                 className={`absolute inset-0 bg-gradient-to-br ${c.bg} opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl`}
               />
 
-              <div className="relative z-10">
-                <div
-                  className={`${c.color} mb-4 inline-block transition-transform duration-300 group-hover:scale-110`}
-                >
-                  {c.icon}
-                </div>
+              <div className="relative z-10 w-full flex flex-col items-center flex-grow">
+                {c.image ? (
+                  <div className="w-full mb-4 rounded-lg overflow-hidden border border-gray-200 dark:border-navy-600">
+                    <img
+                      src={c.image}
+                      alt={c.name}
+                      className="w-full h-auto object-cover transform transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                ) : (
+                  <div
+                    className={`${c.color} mb-4 inline-block transition-transform duration-300 group-hover:scale-110`}
+                  >
+                    {c.icon}
+                  </div>
+                )}
 
-                <div className="flex items-center justify-center gap-1 mb-2">
+                <div className="flex items-center justify-center gap-1 mb-2 mt-auto">
                   <HiOutlineBadgeCheck
                     className={dark ? 'text-emerald-400' : 'text-emerald-500'}
                     size={18}

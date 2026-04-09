@@ -7,6 +7,9 @@ import cert1 from '../assets/Certificate_SC-099823D135.png';
 import cert2 from '../assets/Certificate_SC-6BE324A624.png';
 import cert3 from '../assets/Certificate_SC-A127EE9715.png';
 import cert4 from '../assets/Certificate_SC-E25E67D3E9.png';
+import cert5 from '../assets/apnaCollege.jpg';
+import cert6 from '../assets/samtrix.jpg';
+import cert7 from '../assets/Reasoning_with_Python.jpg';
 
 const certificates = [
   {
@@ -40,6 +43,30 @@ const certificates = [
     color: 'text-blue-500',
     bg: 'from-blue-500/15 to-cyan-500/5',
     image: cert4,
+  },
+  {
+    name: 'Full Stack Web Development',
+    issuer: 'APNA College',
+    icon: <FiGrid size={36} />,
+    color: 'text-green-500',
+    bg: 'from-green-500/15 to-emerald-500/5',
+    image: cert5,
+  },
+   {
+    name: 'Machine Learning and Pattern Recognition',
+    issuer: 'Samatrix.io',
+    icon: <FiFilter size={36} />,
+    color: 'text-orange-500',
+    bg: 'from-orange-500/15 to-red-500/5',
+    image: cert6,
+  },
+  {
+    name: 'Probabilistic Modeling and reasoning with Python',
+    issuer: 'Samatrix.io',
+    icon: <FiGrid size={36} />,
+    color: 'text-green-500',
+    bg: 'from-green-500/15 to-emerald-500/5',
+    image: cert7,
   },
 ];
 

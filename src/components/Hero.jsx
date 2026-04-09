@@ -1,6 +1,7 @@
 import { useTheme } from '../context/ThemeContext';
 import { HiOutlineDownload, HiOutlineMail } from 'react-icons/hi';
 import { FiArrowDown } from 'react-icons/fi';
+import resumePdf from '../assets/Akshay1Resume.pdf';
 
 export default function Hero() {
   const { dark } = useTheme();
@@ -90,7 +91,9 @@ export default function Hero() {
             <FiArrowDown className="group-hover:translate-y-0.5 transition-transform" />
           </a>
           <a
-            href="/resume.pdf"
+            href={resumePdf}
+            target="_blank"
+            rel="noopener noreferrer"
             download
             className={`inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold transition-all duration-300 hover:-translate-y-0.5 ${
               dark
